@@ -196,7 +196,10 @@ function send(sc,rows,right,wrong,pct,dt){
  const ans={};
  S.forEach(s=>s.qs.forEach(([n])=>{const c=document.querySelector(`input[name=q${n}]:checked`);ans["Q"+n]=c?c.value:""}));
  M.forEach((m,mi)=>m.qs.forEach(([k])=>{ans[(mi+1)+k]=document.querySelector(`select[name=m${mi}${k}]`).value}));
- const body={name:document.getElementById("nm").value.trim(),cls:document.getElementById("cl").value.trim(),test:TEST_NAME,date:dt,right:right,wrong:wrong,percent:pct,total:sc,max:total,sections:rows.map(r=>r[1]),answers:ans};
+ const mistakes=[];
+ S.forEach(s=>s.qs.forEach(([n,q,o,a])=>{const c=document.querySelector(`input[name=q${n}]:checked`);if(!c||c.value!==a)mistakes.push({q:String(n),picked:c?c.value+". "+o[L.indexOf(c.value)]:"хариулаагүй",correct:a+". "+o[L.indexOf(a)],why:EXP[n]||""})}));
+ M.forEach((m,mi)=>m.qs.forEach(([k,q,a])=>{const v=+document.querySelector(`select[name=m${mi}${k}]`).value;if(v!==a)mistakes.push({q:"2."+(mi+1)+k,picked:v?v+". "+m.opts[v-1]:"хариулаагүй",correct:a+". "+m.opts[a-1],why:EXP["m"+mi+k]||""})}));
+ const body={name:document.getElementById("nm").value.trim(),cls:document.getElementById("cl").value.trim(),test:TEST_NAME,date:dt,right:right,wrong:wrong,percent:parseFloat(pct),total:sc,max:total,sections:rows.map(r=>r[1]),secNames:rows.map(r=>r[0]),secPct:rows.map(r=>+(r[1]/r[2]*100).toFixed(2)),answers:ans,mistakes:mistakes};
  st.textContent="Дүнг илгээж байна...";
  fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)})
   .then(()=>st.textContent=SHOW?"✓ Дүн Google Sheet рүү илгээгдлээ.":"")
