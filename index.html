@@ -205,13 +205,13 @@ function send(sc,rows,right,wrong,pct,dt){
  fetch(SHEET_URL,opt)
   .then(r=>r.text().then(t=>({ok:r.ok,t})))
   .then(x=>{
-   if(x.ok&&x.t.trim()==="ok"){st.textContent=SHOW?"✓ Дүн Google Sheet рүү илгээгдлээ.":""}
-   else{st.textContent="⚠ Скриптээс алдаатай хариу ирлээ"+(SHOW?": "+x.t.replace(/<[^>]*>/g," ").replace(/\s+/g," ").slice(0,200):". Багшдаа мэдэгдээрэй.")}
+   if(x.ok&&x.t.trim()==="ok"){st.textContent="✓ Дүн багшид илгээгдлээ."}
+   else{st.textContent="⚠ Скриптээс алдаатай хариу ирлээ"+": "+x.t.replace(/<[^>]*>/g," ").replace(/\s+/g," ").slice(0,200)}
   })
   .catch(err=>{
    // CORS уншилт амжилтгүй бол хариу уншихгүйгээр дахин илгээнэ
    fetch(SHEET_URL,Object.assign({mode:"no-cors"},opt))
-    .then(()=>st.textContent=SHOW?"Илгээгдсэн боловч баталгаажаагүй ("+err+"). Sheet-ээ шалгана уу.":"")
+    .then(()=>st.textContent="Илгээгдсэн боловч баталгаажаагүй ("+err+"). Багшдаа мэдэгдээрэй.")
     .catch(e2=>st.textContent="⚠ Илгээж чадсангүй ("+e2+"). Интернэтээ шалгаад багшдаа мэдэгдээрэй.");
   });
 }
