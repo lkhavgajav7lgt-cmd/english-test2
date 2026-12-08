@@ -201,9 +201,19 @@ function send(sc,rows,right,wrong,pct,dt){
  M.forEach((m,mi)=>m.qs.forEach(([k,q,a])=>{const v=+document.querySelector(`select[name=m${mi}${k}]`).value;if(v!==a)mistakes.push({q:"2."+(mi+1)+k,picked:v?v+". "+m.opts[v-1]:"хариулаагүй",correct:a+". "+m.opts[a-1],why:EXP["m"+mi+k]||""})}));
  const body={name:document.getElementById("nm").value.trim(),cls:document.getElementById("cl").value.trim(),test:TEST_NAME,date:dt,right:right,wrong:wrong,percent:parseFloat(pct),total:sc,max:total,sections:rows.map(r=>r[1]),secNames:rows.map(r=>r[0]),secPct:rows.map(r=>+(r[1]/r[2]*100).toFixed(2)),answers:ans,mistakes:mistakes};
  st.textContent="Дүнг илгээж байна...";
- fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)})
-  .then(()=>st.textContent=SHOW?"✓ Дүн Google Sheet рүү илгээгдлээ.":"")
-  .catch(()=>st.textContent="⚠ Илгээж чадсангүй. Интернэтээ шалгаад багшдаа дүнгээ үзүүлээрэй.");
+ const opt={method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)};
+ fetch(SHEET_URL,opt)
+  .then(r=>r.text().then(t=>({ok:r.ok,t})))
+  .then(x=>{
+   if(x.ok&&x.t.trim()==="ok"){st.textContent=SHOW?"✓ Дүн Google Sheet рүү илгээгдлээ.":""}
+   else{st.textContent="⚠ Скриптээс алдаатай хариу ирлээ"+(SHOW?": "+x.t.replace(/<[^>]*>/g," ").replace(/\s+/g," ").slice(0,200):". Багшдаа мэдэгдээрэй.")}
+  })
+  .catch(err=>{
+   // CORS уншилт амжилтгүй бол хариу уншихгүйгээр дахин илгээнэ
+   fetch(SHEET_URL,Object.assign({mode:"no-cors"},opt))
+    .then(()=>st.textContent=SHOW?"Илгээгдсэн боловч баталгаажаагүй ("+err+"). Sheet-ээ шалгана уу.":"")
+    .catch(e2=>st.textContent="⚠ Илгээж чадсангүй ("+e2+"). Интернэтээ шалгаад багшдаа мэдэгдээрэй.");
+  });
 }
 const quiz=document.getElementById("quiz");
 const total=S.reduce((s,x)=>s+x.qs.length*x.p,0)+M.reduce((s,x)=>s+x.qs.length,0);
