@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>СОРИЛ-2 Англи хэл</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1d2330;--mut:#667085;--pri:#3b5bdb;--ok:#2f9e44;--bad:#e03131;--bd:#e3e6ee}
+@media (prefers-color-scheme:dark){:root{--bg:#12151c;--card:#1b2030;--tx:#e8ebf3;--mut:#9aa3b5;--pri:#7c93ff;--bd:#2c3347}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--bd);padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{font-size:18px;margin:0}
+#timer{font-variant-numeric:tabular-nums;font-weight:700;color:var(--pri)}
+#prog{height:4px;background:var(--bd)}#prog div{height:100%;width:0;background:var(--pri);transition:width .2s}
+main{max-width:820px;margin:0 auto;padding:16px}
+.sec{margin:28px 0 8px}
+.sec h2{font-size:20px;margin:0}
+.sec p{margin:2px 0;color:var(--mut);font-size:14px}
+.ctx{background:var(--card);border-left:4px solid var(--pri);padding:12px 14px;border-radius:8px;margin:10px 0;white-space:pre-line}
+.q{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin:10px 0}
+.q.ok{border-color:var(--ok)}.q.bad{border-color:var(--bad)}
+.q .t{font-weight:600;white-space:pre-line}
+.o{display:block;padding:7px 10px;margin:5px 0;border:1px solid var(--bd);border-radius:8px;cursor:pointer}
+.o:hover{border-color:var(--pri)}
+.o input{margin-right:8px}
+.o.right{background:rgba(47,158,68,.18);border-color:var(--ok)}
+.o.wrong{background:rgba(224,49,49,.15);border-color:var(--bad)}
+select{font:inherit;padding:5px 8px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);margin-top:6px}
+.fb{font-size:14px;margin-top:6px;color:var(--mut)}
+.opts{background:var(--card);border:1px dashed var(--bd);border-radius:8px;padding:8px 14px;margin:8px 0;columns:2}
+button{font:inherit;font-weight:600;padding:10px 20px;border-radius:10px;border:0;background:var(--pri);color:#fff;cursor:pointer}
+button.sec2{background:transparent;color:var(--pri);border:1px solid var(--pri)}
+#result{display:none;background:var(--card);border:2px solid var(--pri);border-radius:14px;padding:18px;margin:20px 0;text-align:center}
+#result .big{font-size:40px;font-weight:800;color:var(--pri)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:24px 0 60px}
+table{margin:10px auto;border-collapse:collapse;font-size:14px}td,th{padding:4px 12px;border-bottom:1px solid var(--bd);text-align:left}
+</style>
+</head>
+<body>
+<header><h1>СОРИЛ-2 · Англи хэл</h1><div>Үлдсэн хугацаа: <span id="timer">80:00</span></div></header>
+<div id="prog"><div></div></div>
+<main>
+<div id="result"></div>
+<div id="quiz"></div>
+<div class="bar"><button id="submit">Дуусгаж, дүн харах</button><button class="sec2" id="reset">Шинээр эхлэх</button></div>
+</main>
+<script>
+const L="ABCDE";
+const S=[
+{t:"PART I · SECTION 1: GRAMMAR",i:"Choose the correct answer for each gap. (12 × 1 = 12)",p:1,qs:[
+[1,"She is ______ engineer who designed ______ bridge we crossed yesterday.",["a / a","an / the","the / a","an / a","the / the"],"B"],
+[2,"We usually go camping ______ July, and we set off early ______ the morning.",["on / in","at / in","in / on","in / in","in / at"],"D"],
+[3,"Nomin speaks French very ______, so she easily passed the oral exam.",["fluent","fluency","fluently","more fluent","most fluent"],"C"],
+[4,"Neither the manager nor the employees ______ satisfied with the new schedule right now.",["is","was","are","has been","be"],"C"],
+[5,"If I ______ you were coming to Ulaanbaatar, I ______ you at the airport.",["knew / would meet","had known / would have met","know / will meet","had known / will meet","have known / would meet"],"B"],
+[6,"Unless we ______ immediate action against air pollution, the situation ______ worse.",["took / will get","take / would get","will take / gets","take / will get","had taken / would get"],"D"],
+[7,"Let’s review the conditional rules one more time, ______?",["shall we","will we","don't we","aren't we","do we"],"A"],
+[8,"By the time you arrive at the station tomorrow, the train ______.",["will leave","has left","will have left","would leave","is leaving"],"C"],
+[9,"If Bat ______ enough money, he ______ a new laptop for his online courses.",["has / would buy","had / will buy","had / would buy","will have / buys","had had / would buy"],"C"],
+[10,"Anar: Do you know when the first email ______?\nTuvshin: Yes, Ray Tomlinson ______ it in 1971.",["was sent / sent","sent / was sent","has sent / sent","was sent / was sent","is sent / sends"],"A"],
+[11,"My grandmother gave me a ______ wooden box for my birthday.",["square, lovely, small, antique","lovely, small, square, antique","small, antique, lovely, square","antique, small, square, lovely","lovely, square, antique, small"],"B"],
+[12,"______ the heavy snowstorm, all flights to the western provinces were delayed.",["Because","Although","Because of","Even though","So"],"C"]]},
+
+{t:"SECTION 2: VOCABULARY · Task 1",i:"Choose the correct word for each blank. (10 × 2 = 20)",p:2,qs:[
+[13,"The witness gave a very ______ description of the thief, which helped the police catch him quickly.",["vague","accurate","doubtful","careless","hesitant"],"B"],
+[14,"Learning how to manage your time effectively is a ______ skill for university students.",["trivial","crucial","temporary","slight","minor"],"B"],
+[15,"Due to the severe ______, farmers lost almost half of their crops this summer.",["breeze","shower","drought","dew","mist"],"C"],
+[16,"Protecting endangered wildlife is our moral ______ to future generations.",["obligation","hesitation","permission","interruption","exception"],"A"],
+[17,"The scientists went on a six-month ______ to Antarctica to study climate change.",["commute","expedition","errand","stroll","picnic"],"B"],
+[18,"Because of the sudden outbreak of the flu, the school had to ______ the annual sports festival until next month.",["put on","put out","put off","put up","put away"],"C"],
+[19,"Boldoo was offered a great job in Seoul, but he decided to ______ it ______ because he didn't want to leave his family.",["turn / on","turn / up","turn / down","turn / into","turn / over"],"C"],
+[20,"Could you please pick up a ______ of bread, a ______ of jam, and a ______ of milk from the grocery store?",["slice / tube / bar","loaf / jar / carton","bar / carton / jar","loaf / bar / tube","piece / can / loaf"],"B"],
+[21,"The Gobi Desert is ______ in rare minerals and fossil remains of dinosaurs.",["full","crowded","rich","filled","heavy"],"C"],
+[22,"After graduating from high school, many students ______ for scholarships to study abroad.",["apply","admit","supply","enter","enroll"],"A"]]},
+
+{t:"SECTION 2: VOCABULARY · Task 2",i:"Choose the correct word to complete the conversations. (3 × 2 = 6)",p:2,qs:[
+[23,"Sarnai: I'm so nervous about my job interview tomorrow!\nEgi: Don't worry, just keep your ______ up! You've prepared well for this.",["head","chin","nose","eyes","hands"],"B"],
+[24,"Dad: We need to leave at 6 AM sharp tomorrow.\nSon: Okay, Dad. I'll hit the ______ early tonight so I don't oversleep.",["floor","pillow","hay","wall","clock"],"C"],
+[25,"Manager: We shouldn't judge the new intern too quickly; let's give her the ______ of the doubt.\nAssistant: I agree, everyone makes mistakes on their first day.",["profit","advantage","benefit","value","favor"],"C"]]},
+
+{t:"SECTION 2: VOCABULARY · Task 3",i:"Choose the correct prefix to build the antonym. (2 × 2 = 4)",p:2,qs:[
+[26,"______responsible",["un","im","in","ir","dis"],"D"],
+[27,"______capable",["un","in","im","dis","il"],"B"]]},
+
+{t:"SECTION 3: COMMUNICATION · Conversation 1",i:"Choose the best answers. (5 × 2 = 10)",p:2,
+ctx:"Tuya: Did you see how coldly Mr. Harris spoke to me during the meeting? I think he hates my project proposal.\nNaran: Actually, I wouldn't take it personally if I were you. He just found out this morning that his department's budget was cut by 30%.\nTuya: Oh, I had no idea! That explains why he looked so stressed and didn't smile once.\nNaran: Exactly. Give him a couple of days to cool down, and then bring up your proposal again.",qs:[
+[28,"At first, Tuya ______ Mr. Harris's behavior.",["admired","misunderstood","ignored","supported","expected"],"B"],
+[29,"What can be inferred about Mr. Harris from Naran's explanation?",["He definitely plans to reject Tuya's proposal.","He dislikes working with Tuya's team.","His bad mood was caused by financial news, not Tuya.","He is always rude to his colleagues during meetings.","He is going to resign from his position soon."],"C"]]},
+
+{t:"SECTION 3: COMMUNICATION · Conversation 2",i:"Fill in the blanks (30–31) and answer 32.",p:2,
+ctx:"Zaya: You look exhausted, Temuulen. Have you been working overtime again?\nTemuulen: Yes, our team is trying to finish the software update before Friday.\nZaya: (30) ______\nTemuulen: Well, if we don't launch it on time, the company will lose a major client. So we really have no choice.\nZaya: That sounds like a lot of pressure. Make sure you take breaks, though.\nTemuulen: Thanks, Zaya. Actually, once this project is over, I'm taking a whole week off to go to Khuvsgul.\nZaya: (31) ______ You definitely deserve a good rest!",qs:[
+[30,"Blank 30",["Where is your office located?","Why is the deadline so strict?","Who is your team leader?","When did you start working there?","How many clients do you have?"],"B"],
+[31,"Blank 31",["That sounds like a wonderful plan!","I don't think you should go there.","Why are you so tired?","You shouldn't take any days off.","How much does the ticket cost?"],"A"],
+[32,"From the conversation, we can conclude that Temuulen ______.",["dislikes his current job and wants to quit","is working hard now so he can enjoy a vacation later","has already finished the software update","is going to Khuvsgul with Zaya this Friday","doesn't care about losing the company's client"],"B"]]},
+
+{t:"SECTION 4: READING · Passage 1",i:"Read the passage and choose the correct answers. (4 × 2 = 8)",p:2,
+ctx:"In recent years, many companies around the world have experimented with a four-day workweek, allowing employees to work 32 hours instead of 40 without any reduction in pay. Supporters of this model argue that when workers have an extra day off, they return to the office more energized, focused, and creative. In fact, several trials in the UK and Iceland showed that productivity not only remained stable but actually increased in many organizations.\n\nHowever, critics point out that a shorter workweek is not feasible for every industry. Sectors such as healthcare, retail, and manufacturing rely on continuous staffing. If hospitals or factories reduce working hours without hiring additional staff, service quality could drop significantly. Furthermore, some employees report feeling more stressed because they are expected to complete five days' worth of tasks in just four days. Therefore, rather than forcing a single model on all businesses, experts suggest adopting flexible schedules tailored to each industry's specific needs.",qs:[
+[33,"What is the main purpose of the passage?",["To prove that a four-day workweek increases stress for all workers.","To demand that governments make the four-day workweek mandatory.","To discuss both the benefits and limitations of a four-day workweek.","To explain how hospitals and factories can hire more employees.","To compare working conditions in the UK and Iceland."],"C"],
+[34,"What can be inferred about industries like healthcare and retail from the passage?",["Their workers are less productive than office workers.","Implementing a four-day workweek there would likely require hiring more people.","They have already successfully switched to a 32-hour workweek.","Their employees do not want an extra day off.","They do not care about the quality of their services."],"B"],
+[35,"The word \"feasible\" in paragraph 2 is closest in meaning to ______.",["impossible","dangerous","practical","illegal","expensive"],"C"],
+[36,"According to the passage, why do some workers feel stressed under the four-day model?",["Their salaries are reduced by 20 percent.","They have to do the same amount of work in less time.","They are forced to work on weekends.","Their managers refuse to communicate with them.","They lose their health insurance benefits."],"B"]]},
+
+{t:"SECTION 4: READING · Passage 2 (E-mail)",i:"Fill in blanks 37–39 and answer 40. (4 × 2 = 8)",p:2,
+ctx:"Dear Munkh,\n\nI hope everything is going well with your final exams. I'm writing to tell you about my volunteer trip to Dornod last month. It was truly an unforgettable experience, though things didn't go smoothly at first.\n\nWhen our team arrived at the nature reserve, we realized that one of our supply trucks had broken down on the way. Because of this, we (37) ______ enough tents for everyone on the first night, so half of us had to sleep in the local ranger's station. The next morning, we started planting trees and cleaning up the riverbank. Unfortunately, the weather suddenly turned freezing, and I (38) ______ a terrible cold after working in the rain all afternoon.\n\nLuckily, the local herders were incredibly welcoming. An elderly couple invited me into their ger, gave me hot tea with mutton soup, and helped me (39) ______ my illness within two days. By the end of the week, we had planted over 1,500 trees! I'm planning to go back there next summer. Would you like to join me?\n\nBest wishes,\nTelmen",qs:[
+[37,"Blank 37",["don't have","didn't have","haven't had","won't have","aren't having"],"B"],
+[38,"Blank 38",["came up with","came down with","came across","came out with","came along with"],"B"],
+[39,"Blank 39",["get over","get away","get into","get off","get by"],"A"],
+[40,"What can be inferred about Telmen from the email?",["He regrets going to Dornod because of the bad weather.","He stayed in the ranger's station for the entire week.","Despite the initial difficulties, he found the trip rewarding.","He is currently taking his final exams with Munkh.","He had to return home early because he got sick."],"C"]]}
+];
+const M=[
+{t:"PART II · 2.1 Complete the questions",i:"Choose the appropriate word (1–7) for each gap. (5 × 1 = 5)",opts:["had","does","would","is","didn't","have","will"],qs:[
+["a","What ______ you do if you won a million dollars?",3],["b","How long ______ she been studying English before she moved to London?",1],["c","Why ______ you tell me about the meeting earlier? Now I'm late!",5],["d","Where ______ your brother usually spend his summer holidays?",2],["e","Who ______ responsible for organizing the charity concert next week?",4]]},
+{t:"PART II · 2.2 Phrasal verbs",i:"Fill in the gaps with the appropriate words (1–7). (5 × 1 = 5)",opts:["off","up","down","out","away","over","in"],qs:[
+["a","If you don't know the meaning of this word, look it ______ in the dictionary.",2],["b","Please turn ______ the volume; I'm trying to concentrate on my homework.",3],["c","My car broke ______ on the highway, so I had to call a tow truck.",3],["d","Never put ______ until tomorrow what you can do today.",1],["e","Even though the exam was difficult, she didn't give ______ and finished all the tasks.",2]]},
+{t:"PART II · 2.3 Match sentence halves",i:"Match beginnings (a–e) with endings (1–7). (5 × 1 = 5)",opts:["... if she had woken up on time.","... we will go for a walk in the park.","... I would learn how to play the guitar.","... it melts and turns into water.","... unless you practice parallel parking regularly.","... because he forgot to lock the front door.","... while they were watching a movie."],qs:[
+["a","If you heat ice to 0 degrees Celsius, ...",4],["b","She wouldn't have missed the flight ...",1],["c","As soon as the rain stops, ...",2],["d","If I had more free time during the week, ...",3],["e","You won't pass the driving test ...",5]]},
+{t:"PART II · 2.4 Jobs and duties",i:"Match the jobs (a–e) with their duties (1–7). (5 × 1 = 5)",opts:["... prepares and dispenses medicines prescribed by doctors in a hospital or store.","... installs and repairs water pipes, sinks, and drainage systems in buildings.","... designs buildings and supervises their construction.","... investigates news stories and writes articles for newspapers or websites.","... keeps and inspects the financial records of individuals or businesses.","... represents clients in court and gives legal advice.","... performs operations on patients to treat injuries or diseases."],qs:[
+["a","An architect",3],["b","An accountant",5],["c","A journalist",4],["d","A pharmacist",1],["e","A plumber",2]]}
+];
+const quiz=document.getElementById("quiz");
+const total=S.reduce((s,x)=>s+x.qs.length*x.p,0)+M.reduce((s,x)=>s+x.qs.length,0);
+const nq=S.reduce((s,x)=>s+x.qs.length,0)+M.reduce((s,x)=>s+x.qs.length,0);
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+function build(){
+ let h="";
+ S.forEach(s=>{
+  h+=`<div class="sec"><h2>${s.t}</h2><p>${s.i}</p></div>`;
+  if(s.ctx)h+=`<div class="ctx">${esc(s.ctx)}</div>`;
+  s.qs.forEach(([n,q,o,a])=>{
+   h+=`<div class="q" id="q${n}"><div class="t">${n}. ${esc(q)}</div>`;
+   o.forEach((x,i)=>h+=`<label class="o" data-l="${L[i]}"><input type="radio" name="q${n}" value="${L[i]}"><b>${L[i]}.</b> ${esc(x)}</label>`);
+   h+=`<div class="fb"></div></div>`;
+  });
+ });
+ M.forEach((m,mi)=>{
+  h+=`<div class="sec"><h2>${m.t}</h2><p>${m.i}</p></div><div class="opts">${m.opts.map((x,i)=>`<div><b>${i+1}.</b> ${esc(x)}</div>`).join("")}</div>`;
+  m.qs.forEach(([k,q,a])=>{
+   h+=`<div class="q" id="m${mi}${k}"><div class="t">${k}. ${esc(q)}</div><select name="m${mi}${k}"><option value="">— сонгох —</option>${m.opts.map((_,i)=>`<option value="${i+1}">${i+1}</option>`).join("")}</select><div class="fb"></div></div>`;
+  });
+ });
+ quiz.innerHTML=h;
+}
+function progress(){
+ let c=0;
+ S.forEach(s=>s.qs.forEach(([n])=>{if(document.querySelector(`input[name=q${n}]:checked`))c++}));
+ M.forEach((m,mi)=>m.qs.forEach(([k])=>{if(document.querySelector(`select[name=m${mi}${k}]`).value)c++}));
+ document.querySelector("#prog div").style.width=(c/nq*100)+"%";
+}
+let done=false,sec=80*60,tm;
+function tick(){
+ sec--; if(sec<=0){document.getElementById("timer").textContent="00:00";finish();return}
+ document.getElementById("timer").textContent=String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0");
+}
+function finish(){
+ if(done)return; done=true; clearInterval(tm);
+ let sc=0,rows=[];
+ S.forEach(s=>{let ss=0;
+  s.qs.forEach(([n,q,o,a])=>{
+   const box=document.getElementById("q"+n),sel=document.querySelector(`input[name=q${n}]:checked`);
+   const ok=sel&&sel.value===a; if(ok){ss+=s.p}
+   box.classList.add(ok?"ok":"bad");
+   box.querySelectorAll(".o").forEach(l=>{const v=l.dataset.l; if(v===a)l.classList.add("right"); else if(sel&&v===sel.value)l.classList.add("wrong"); l.querySelector("input").disabled=true});
+   box.querySelector(".fb").textContent=ok?`✓ Зөв (+${s.p})`:`✗ Зөв хариулт: ${a}. ${o[L.indexOf(a)]}`;
+  });
+  sc+=ss; rows.push([s.t,ss,s.qs.length*s.p]);
+ });
+ M.forEach((m,mi)=>{let ss=0;
+  m.qs.forEach(([k,q,a])=>{
+   const box=document.getElementById(`m${mi}${k}`),sel=box.querySelector("select");
+   const ok=+sel.value===a; if(ok)ss++;
+   box.classList.add(ok?"ok":"bad"); sel.disabled=true;
+   box.querySelector(".fb").textContent=ok?"✓ Зөв (+1)":`✗ Зөв хариулт: ${a}. ${m.opts[a-1]}`;
+  });
+  sc+=ss; rows.push([m.t,ss,m.qs.length]);
+ });
+ const r=document.getElementById("result");
+ r.style.display="block";
+ r.innerHTML=`<div>Таны дүн</div><div class="big">${sc} / ${total}</div><div>${Math.round(sc/total*100)}%</div><table>${rows.map(x=>`<tr><td>${x[0]}</td><td>${x[1]} / ${x[2]}</td></tr>`).join("")}</table><div class="fb">Доош гүйлгэж алдсан асуултуудаа хараарай.</div>`;
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function start(){
+ done=false;sec=80*60;clearInterval(tm);
+ document.getElementById("result").style.display="none";
+ document.getElementById("timer").textContent="80:00";
+ build();progress();tm=setInterval(tick,1000);
+ window.scrollTo(0,0);
+}
+quiz.addEventListener("change",progress);
+document.getElementById("submit").onclick=()=>{
+ const left=nq-Math.round(parseFloat(document.querySelector("#prog div").style.width||0)/100*nq);
+ if(left>0&&!confirm(`${left} асуулт хариулаагүй байна. Дуусгах уу?`))return;
+ finish();
+};
+document.getElementById("reset").onclick=start;
+start();
+</script>
+</body>
+</html>
