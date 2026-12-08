@@ -185,18 +185,21 @@ m3d:"Эм зүйч – эмчийн жорын дагуу эм бэлдэж ол
 m3e:"Сантехникч – ус, бохирын хоолой угсарч, засварлана."
 };
 // Google Apps Script web app URL-ээ энд буулгана (https://script.google.com/macros/s/.../exec)
-const SHEET_URL="";
-function send(sc,rows){
+const SHEET_URL="https://script.google.com/macros/s/AKfycbxu0Tq1p6ztZncXKmg8_tOUP7s677uGIZCQKKo3JSk2uVP77gS6qo191Mqf9RiYN-1u/exec";
+// Сурагчид дүн харагдахгүй. Багш шалгахдаа файлын хаяган дээр ?teacher=1 нэмнэ.
+const SHOW=new URLSearchParams(location.search).get("teacher")==="1";
+const TEST_NAME="СОРИЛ-2 (Англи хэл)";
+function send(sc,rows,right,wrong,pct,dt){
  const st=document.createElement("div");st.className="fb";st.id="sent";
  document.getElementById("result").appendChild(st);
  if(!SHEET_URL){st.textContent="Google Sheet холбоогүй байна.";return}
  const ans={};
  S.forEach(s=>s.qs.forEach(([n])=>{const c=document.querySelector(`input[name=q${n}]:checked`);ans["Q"+n]=c?c.value:""}));
  M.forEach((m,mi)=>m.qs.forEach(([k])=>{ans[(mi+1)+k]=document.querySelector(`select[name=m${mi}${k}]`).value}));
- const body={name:document.getElementById("nm").value.trim(),cls:document.getElementById("cl").value.trim(),total:sc,max:total,sections:rows.map(r=>r[1]),answers:ans};
+ const body={name:document.getElementById("nm").value.trim(),cls:document.getElementById("cl").value.trim(),test:TEST_NAME,date:dt,right:right,wrong:wrong,percent:pct,total:sc,max:total,sections:rows.map(r=>r[1]),answers:ans};
  st.textContent="Дүнг илгээж байна...";
  fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)})
-  .then(()=>st.textContent="✓ Дүн Google Sheet рүү илгээгдлээ.")
+  .then(()=>st.textContent=SHOW?"✓ Дүн Google Sheet рүү илгээгдлээ.":"")
   .catch(()=>st.textContent="⚠ Илгээж чадсангүй. Интернэтээ шалгаад багшдаа дүнгээ үзүүлээрэй.");
 }
 const quiz=document.getElementById("quiz");
@@ -236,15 +239,15 @@ function tick(){
 function finish(){
  if(done)return; done=true; clearInterval(tm);
  let sc=0,rows=[];
- S.forEach(s=>{let ss=0;
+ S.forEach(s=>{let ss=0,cc=0;
   s.qs.forEach(([n,q,o,a])=>{
    const box=document.getElementById("q"+n),sel=document.querySelector(`input[name=q${n}]:checked`);
-   const ok=sel&&sel.value===a; if(ok){ss+=s.p}
+   const ok=sel&&sel.value===a; if(ok){ss+=s.p;cc++}
    box.classList.add(ok?"ok":"bad");
    box.querySelectorAll(".o").forEach(l=>{const v=l.dataset.l; if(v===a)l.classList.add("right"); else if(sel&&v===sel.value)l.classList.add("wrong"); l.querySelector("input").disabled=true});
    box.querySelector(".fb").innerHTML=ok?`✓ Зөв (+${s.p})`:`✗ Зөв хариулт: <b>${a}. ${esc(o[L.indexOf(a)])}</b>`+(sel?"":" (хариулаагүй)")+`<div class="ex">💡 ${esc(EXP[n]||"")}</div>`;
   });
-  sc+=ss; rows.push([s.t,ss,s.qs.length*s.p]);
+  sc+=ss; rows.push([s.t,ss,s.qs.length*s.p,cc,s.qs.length]);
  });
  M.forEach((m,mi)=>{let ss=0;
   m.qs.forEach(([k,q,a])=>{
@@ -253,12 +256,19 @@ function finish(){
    box.classList.add(ok?"ok":"bad"); sel.disabled=true;
    box.querySelector(".fb").innerHTML=ok?"✓ Зөв (+1)":`✗ Зөв хариулт: <b>${a}. ${esc(m.opts[a-1])}</b>`+(sel.value?"":" (хариулаагүй)")+`<div class="ex">💡 ${esc(EXP["m"+mi+k]||"")}</div>`;
   });
-  sc+=ss; rows.push([m.t,ss,m.qs.length]);
+  sc+=ss; rows.push([m.t,ss,m.qs.length,ss,m.qs.length]);
  });
  const r=document.getElementById("result");
  r.style.display="block";
- r.innerHTML=`<div>Таны дүн</div><div class="big">${sc} / ${total}</div><div>${Math.round(sc/total*100)}%</div><table>${rows.map(x=>`<tr><td>${x[0]}</td><td>${x[1]} / ${x[2]}</td></tr>`).join("")}</table><div class="fb">Доош гүйлгэж алдсан асуултуудаа хараарай.</div>`;
- send(sc,rows);
+ const right=rows.reduce((s,x)=>s+x[3],0),wrong=nq-right,pct=(sc/total*100).toFixed(2);
+ const nm=document.getElementById("nm").value.trim(),cl=document.getElementById("cl").value.trim();
+ const d=new Date(),dt=d.getFullYear()+" он "+(d.getMonth()+1)+" сар "+d.getDate()+" өдөр, "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
+ r.innerHTML=`<div style="font-weight:700;font-size:18px">${TEST_NAME}</div><div class="fb">${dt}${nm?" · "+esc(nm):""}${cl?" · "+esc(cl):""}</div><div class="big">${pct}%</div><div style="font-size:20px;font-weight:700">${sc} / ${total} оноо</div><div style="margin-top:6px">✓ Зөв: <b style="color:var(--ok)">${right}</b> &nbsp; ✗ Буруу: <b style="color:var(--bad)">${wrong}</b> &nbsp; (нийт ${nq} асуулт)</div><table><tr><th>Хэсэг</th><th>Зөв</th><th>Буруу</th><th>Оноо</th><th>%</th></tr>${rows.map(x=>`<tr><td>${x[0]}</td><td>${x[3]}</td><td>${x[4]-x[3]}</td><td>${x[1]} / ${x[2]}</td><td>${(x[1]/x[2]*100).toFixed(2)}%</td></tr>`).join("")}</table><div class="fb">Доош гүйлгэж алдсан асуултуудаа хараарай.</div>`;
+ if(!SHOW){
+  r.innerHTML=`<div style="font-size:48px;color:var(--ok)">✓</div><div style="font-weight:700;font-size:20px">Таны хариулт бүртгэгдлээ</div><div class="fb">Дүнг багш тань танилцуулна.</div>`;
+  quiz.style.display="none";document.querySelector(".bar").style.display="none";document.getElementById("who").style.display="none";
+ }
+ send(sc,rows,right,wrong,pct,dt);
  window.scrollTo({top:0,behavior:"smooth"});
 }
 function start(){
