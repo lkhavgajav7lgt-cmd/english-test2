@@ -42,9 +42,9 @@ table{margin:10px auto;border-collapse:collapse;font-size:14px}td,th{padding:4px
 <header><h1>СОРИЛ-2 · Англи хэл</h1><div>Үлдсэн хугацаа: <span id="timer">80:00</span></div></header>
 <div id="prog"><div></div></div>
 <main>
-<div class="q" id="who"><div class="t">Сурагчийн мэдээлэл</div>
-<input id="nm" placeholder="Нэр" style="font:inherit;padding:8px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);margin:8px 8px 0 0;width:min(260px,100%)">
-<input id="cl" placeholder="Анги (жишээ нь 12а)" style="font:inherit;padding:8px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);margin-top:8px;width:min(200px,100%)"></div>
+<div class="q" id="who"><div class="t">Сурагчийн код</div>
+<input id="nm" placeholder="Сурагчийн код" autocomplete="off" style="font:inherit;padding:8px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);margin:8px 8px 0 0;width:min(260px,100%)">
+<input id="cl" placeholder="Анги (заавал биш)" style="font:inherit;padding:8px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);margin-top:8px;width:min(200px,100%)"></div>
 <div id="result"></div>
 <div id="quiz"></div>
 <div class="bar"><button id="submit">Дуусгаж, дүн харах</button><button class="sec2" id="reset">Шинээр эхлэх</button></div>
@@ -280,7 +280,7 @@ function start(){
 }
 quiz.addEventListener("change",progress);
 document.getElementById("submit").onclick=()=>{
- if(!document.getElementById("nm").value.trim()){alert("Эхлээд нэрээ бичнэ үү.");document.getElementById("nm").focus();window.scrollTo({top:0,behavior:"smooth"});return}
+ if(!document.getElementById("nm").value.trim()){alert("Эхлээд сурагчийн кодоо бичнэ үү.");document.getElementById("nm").focus();window.scrollTo({top:0,behavior:"smooth"});return}
  const left=nq-Math.round(parseFloat(document.querySelector("#prog div").style.width||0)/100*nq);
  if(left>0&&!confirm(`${left} асуулт хариулаагүй байна. Дуусгах уу?`))return;
  finish();
