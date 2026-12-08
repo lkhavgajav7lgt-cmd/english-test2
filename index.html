@@ -28,6 +28,7 @@ main{max-width:820px;margin:0 auto;padding:16px}
 .o.wrong{background:rgba(224,49,49,.15);border-color:var(--bad)}
 select{font:inherit;padding:5px 8px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);margin-top:6px}
 .fb{font-size:14px;margin-top:6px;color:var(--mut)}
+.ex{margin-top:6px;padding:8px 10px;border-radius:8px;background:rgba(59,91,219,.1);color:var(--tx)}
 .opts{background:var(--card);border:1px dashed var(--bd);border-radius:8px;padding:8px 14px;margin:8px 0;columns:2}
 button{font:inherit;font-weight:600;padding:10px 20px;border-radius:10px;border:0;background:var(--pri);color:#fff;cursor:pointer}
 button.sec2{background:transparent;color:var(--pri);border:1px solid var(--pri)}
@@ -41,6 +42,9 @@ table{margin:10px auto;border-collapse:collapse;font-size:14px}td,th{padding:4px
 <header><h1>СОРИЛ-2 · Англи хэл</h1><div>Үлдсэн хугацаа: <span id="timer">80:00</span></div></header>
 <div id="prog"><div></div></div>
 <main>
+<div class="q" id="who"><div class="t">Сурагчийн мэдээлэл</div>
+<input id="nm" placeholder="Нэр" style="font:inherit;padding:8px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);margin:8px 8px 0 0;width:min(260px,100%)">
+<input id="cl" placeholder="Анги (жишээ нь 12а)" style="font:inherit;padding:8px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);margin-top:8px;width:min(200px,100%)"></div>
 <div id="result"></div>
 <div id="quiz"></div>
 <div class="bar"><button id="submit">Дуусгаж, дүн харах</button><button class="sec2" id="reset">Шинээр эхлэх</button></div>
@@ -118,6 +122,83 @@ const M=[
 {t:"PART II · 2.4 Jobs and duties",i:"Match the jobs (a–e) with their duties (1–7). (5 × 1 = 5)",opts:["... prepares and dispenses medicines prescribed by doctors in a hospital or store.","... installs and repairs water pipes, sinks, and drainage systems in buildings.","... designs buildings and supervises their construction.","... investigates news stories and writes articles for newspapers or websites.","... keeps and inspects the financial records of individuals or businesses.","... represents clients in court and gives legal advice.","... performs operations on patients to treat injuries or diseases."],qs:[
 ["a","An architect",3],["b","An accountant",5],["c","A journalist",4],["d","A pharmacist",1],["e","A plumber",2]]}
 ];
+const EXP={
+1:"Engineer эгшгээр эхэлсэн тоолж болох ганц тооны нэр тул «an»; «бидний өчигдөр гарсан гүүр» гэж тодорхой заасан тул «the».",
+2:"Сар (in July) болон өдрийн хэсэг (in the morning)-ийн өмнө «in» хэрэглэнэ.",
+3:"«speaks» гэсэн үйл үгийг тодотгож байгаа тул тэмдэг нэр биш дайвар үг (fluently) орно.",
+4:"Neither A nor B бүтцэд үйл үг ойр байгаа нэр үгтэйгээ (employees – олон тоо) зохицно → are.",
+5:"3-р төрлийн нөхцөлт өгүүлбэр (өнгөрсөнд болоогүй зүйл): If + Past Perfect, would have + V3.",
+6:"1-р төрлийн нөхцөлт: Unless (= if not) + Present Simple, ... will + V1.",
+7:"«Let's ...» өгүүлбэрийн сүүл асуулт үргэлж «shall we?».",
+8:"By the time + Present Simple → гол өгүүлбэрт Future Perfect (will have + V3): ирээдүйн тодорхой цагаас өмнө үйлдэл дууссан байна.",
+9:"2-р төрлийн нөхцөлт (одоогийн төсөөлөл): If + Past Simple, would + V1.",
+10:"Имэйл «илгээгдсэн» → идэвхгүй хэв (was sent); Томлинсон «илгээсэн» → идэвхтэй хэв, Past Simple (sent).",
+11:"Тэмдэг нэрийн дараалал: үзэл бодол (lovely) → хэмжээ (small) → хэлбэр (square) → нас/хуучин (antique).",
+12:"Хойноо зөвхөн нэр үгийн холбоо (the heavy snowstorm) байгаа тул «Because of». Because/Although нь бүтэн өгүүлбэр авдаг.",
+13:"Цагдаад хулгайчийг барихад тусалсан тул тодорхойлолт «accurate» (оновчтой, үнэн зөв).",
+14:"Цагаа зөв удирдах нь оюутанд «crucial» (маш чухал) чадвар.",
+15:"Ургацын талыг алдсан шалтгаан нь «drought» (ган гачиг).",
+16:"moral obligation = ёс суртахууны үүрэг хариуцлага.",
+17:"Антарктид руу 6 сарын судалгааны аялал = «expedition».",
+18:"put off = хойшлуулах (тэмцээнийг дараа сар хүртэл хойшлуулсан).",
+19:"turn down = татгалзах (ажлын саналаас татгалзсан).",
+20:"a loaf of bread, a jar of jam, a carton of milk – хэмжих нэгжийн тогтсон хэллэг.",
+21:"be rich in = ямар нэг зүйлээр баялаг (ашигт малтмал, олдвороор баялаг).",
+22:"apply for a scholarship = тэтгэлэгт өргөдөл гаргах.",
+23:"keep your chin up = сэтгэлээр бүү унаарай, зоригтой бай.",
+24:"hit the hay = унтахаар орондоо орох (ярианы хэлц).",
+25:"give someone the benefit of the doubt = буруутгахаасаа өмнө эергээр бодож итгэх.",
+26:"r үсгээр эхэлсэн үгийн эсрэг утгыг «ir-» угтвараар үүсгэнэ → irresponsible.",
+27:"capable → incapable («in-» угтвар).",
+28:"Туяа эхэндээ ноён Харрис өөрт нь дургүй гэж «буруу ойлгосон» (misunderstood).",
+29:"Нарангийн тайлбараар Харрисын таагүй ааш хэлтсийн төсөв танагдсанаас болсон, Туяанаас биш гэдэг нь ойлгогдоно.",
+30:"Тэмүүлэн «хугацаандаа гаргахгүй бол харилцагчаа алдана» гэж шалтгаан тайлбарласан тул асуулт нь хугацааны шахуу байдлын тухай байна.",
+31:"Хөвсгөлд амрах төлөвлөгөөг дэмжиж, «You definitely deserve a good rest!» гэсэн тул таатай хариу.",
+32:"Одоо шаргуу ажиллаж байгаа нь дуусмагц нэг долоо хоног амрахын тулд гэдэг нь ойлгогдоно.",
+33:"Эхний догол мөр давуу талыг, хоёр дахь нь хязгаарлалтыг хөндсөн → хоёр талыг хэлэлцсэн.",
+34:"Эмнэлэг, үйлдвэр нэмэлт хүнгүйгээр цаг багасгавал чанар унана → 4 өдрийн горимд нэмэлт ажилтан хэрэгтэй гэж дүгнэнэ.",
+35:"feasible = хэрэгжих боломжтой → practical.",
+36:"Passage-д «5 өдрийн ажлыг 4 өдөрт багтаах ёстой» гэж стресстдэг шалтгааныг заасан.",
+37:"Өнгөрсөн сарын явдлыг өгүүлж байгаа тул Past Simple (didn't have).",
+38:"come down with (a cold) = ханиад хүрэх, өвдөх.",
+39:"get over (an illness) = өвчнөөс эдгэрэх.",
+40:"Майхан дутсан, бороонд ханиад хүрсэн ч «мартагдашгүй туршлага», дахин явна гэснээс аяллыг үр өгөөжтэй гэж үзсэн нь тодорхой.",
+m0a:"2-р төрлийн нөхцөлт асуулт: What would you do if you won...?",
+m0b:"Past Perfect Continuous: How long had she been studying ... before she moved...",
+m0c:"Өнгөрсөнд хийгээгүй зүйлд гомдоллох: Why didn't you tell me...?",
+m0d:"Present Simple, 3-р биеийн асуулт: Where does your brother ...?",
+m0e:"be responsible for: Who is responsible for ...?",
+m1a:"look up = (толь бичгээс) хайх.",
+m1b:"turn down the volume = дууг багасгах.",
+m1c:"break down = (машин) эвдрэх.",
+m1d:"put off = хойшлуулах.",
+m1e:"give up = бууж өгөх, шантрах.",
+m2a:"Zero conditional: байгалийн хууль (мөс 0°C-д хайлж ус болно).",
+m2b:"3-р төрлийн нөхцөлт: wouldn't have missed ... if she had woken up on time.",
+m2c:"As soon as + Present Simple, Future Simple.",
+m2d:"2-р төрлийн нөхцөлт: If I had more free time, I would learn guitar.",
+m2e:"unless = if not → 1-р төрлийн нөхцөлт: won't pass unless you practice.",
+m3a:"Архитектор – барилгын зураг төсөл гаргаж, барилгын ажлыг хянана.",
+m3b:"Нягтлан бодогч – санхүүгийн бүртгэл хөтөлж, шалгана.",
+m3c:"Сэтгүүлч – мэдээ сурвалжилж, нийтлэл бичнэ.",
+m3d:"Эм зүйч – эмчийн жорын дагуу эм бэлдэж олгоно.",
+m3e:"Сантехникч – ус, бохирын хоолой угсарч, засварлана."
+};
+// Google Apps Script web app URL-ээ энд буулгана (https://script.google.com/macros/s/.../exec)
+const SHEET_URL="";
+function send(sc,rows){
+ const st=document.createElement("div");st.className="fb";st.id="sent";
+ document.getElementById("result").appendChild(st);
+ if(!SHEET_URL){st.textContent="Google Sheet холбоогүй байна.";return}
+ const ans={};
+ S.forEach(s=>s.qs.forEach(([n])=>{const c=document.querySelector(`input[name=q${n}]:checked`);ans["Q"+n]=c?c.value:""}));
+ M.forEach((m,mi)=>m.qs.forEach(([k])=>{ans[(mi+1)+k]=document.querySelector(`select[name=m${mi}${k}]`).value}));
+ const body={name:document.getElementById("nm").value.trim(),cls:document.getElementById("cl").value.trim(),total:sc,max:total,sections:rows.map(r=>r[1]),answers:ans};
+ st.textContent="Дүнг илгээж байна...";
+ fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)})
+  .then(()=>st.textContent="✓ Дүн Google Sheet рүү илгээгдлээ.")
+  .catch(()=>st.textContent="⚠ Илгээж чадсангүй. Интернэтээ шалгаад багшдаа дүнгээ үзүүлээрэй.");
+}
 const quiz=document.getElementById("quiz");
 const total=S.reduce((s,x)=>s+x.qs.length*x.p,0)+M.reduce((s,x)=>s+x.qs.length,0);
 const nq=S.reduce((s,x)=>s+x.qs.length,0)+M.reduce((s,x)=>s+x.qs.length,0);
@@ -161,7 +242,7 @@ function finish(){
    const ok=sel&&sel.value===a; if(ok){ss+=s.p}
    box.classList.add(ok?"ok":"bad");
    box.querySelectorAll(".o").forEach(l=>{const v=l.dataset.l; if(v===a)l.classList.add("right"); else if(sel&&v===sel.value)l.classList.add("wrong"); l.querySelector("input").disabled=true});
-   box.querySelector(".fb").textContent=ok?`✓ Зөв (+${s.p})`:`✗ Зөв хариулт: ${a}. ${o[L.indexOf(a)]}`;
+   box.querySelector(".fb").innerHTML=ok?`✓ Зөв (+${s.p})`:`✗ Зөв хариулт: <b>${a}. ${esc(o[L.indexOf(a)])}</b>`+(sel?"":" (хариулаагүй)")+`<div class="ex">💡 ${esc(EXP[n]||"")}</div>`;
   });
   sc+=ss; rows.push([s.t,ss,s.qs.length*s.p]);
  });
@@ -170,13 +251,14 @@ function finish(){
    const box=document.getElementById(`m${mi}${k}`),sel=box.querySelector("select");
    const ok=+sel.value===a; if(ok)ss++;
    box.classList.add(ok?"ok":"bad"); sel.disabled=true;
-   box.querySelector(".fb").textContent=ok?"✓ Зөв (+1)":`✗ Зөв хариулт: ${a}. ${m.opts[a-1]}`;
+   box.querySelector(".fb").innerHTML=ok?"✓ Зөв (+1)":`✗ Зөв хариулт: <b>${a}. ${esc(m.opts[a-1])}</b>`+(sel.value?"":" (хариулаагүй)")+`<div class="ex">💡 ${esc(EXP["m"+mi+k]||"")}</div>`;
   });
   sc+=ss; rows.push([m.t,ss,m.qs.length]);
  });
  const r=document.getElementById("result");
  r.style.display="block";
  r.innerHTML=`<div>Таны дүн</div><div class="big">${sc} / ${total}</div><div>${Math.round(sc/total*100)}%</div><table>${rows.map(x=>`<tr><td>${x[0]}</td><td>${x[1]} / ${x[2]}</td></tr>`).join("")}</table><div class="fb">Доош гүйлгэж алдсан асуултуудаа хараарай.</div>`;
+ send(sc,rows);
  window.scrollTo({top:0,behavior:"smooth"});
 }
 function start(){
@@ -188,6 +270,7 @@ function start(){
 }
 quiz.addEventListener("change",progress);
 document.getElementById("submit").onclick=()=>{
+ if(!document.getElementById("nm").value.trim()){alert("Эхлээд нэрээ бичнэ үү.");document.getElementById("nm").focus();window.scrollTo({top:0,behavior:"smooth"});return}
  const left=nq-Math.round(parseFloat(document.querySelector("#prog div").style.width||0)/100*nq);
  if(left>0&&!confirm(`${left} асуулт хариулаагүй байна. Дуусгах уу?`))return;
  finish();
